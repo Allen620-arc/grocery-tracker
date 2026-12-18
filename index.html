@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#156b48" />
+    <title>Grocery Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <div>
+          <p class="eyebrow">SHOP SMARTER</p>
+          <h1>Grocery Tracker</h1>
+          <p class="muted">Keep your cart total handy while you shop.</p>
+        </div>
+        <span class="basket" aria-hidden="true">🛒</span>
+      </header>
+      <section class="summary" aria-label="Cart summary">
+        <p class="summary-label">Estimated subtotal (before tax)</p>
+        <p class="total" id="total">$0.00</p>
+        <div class="goal-row">
+          <label for="goal">Spending target</label
+          ><select id="goal">
+            <option value="200">$200</option>
+            <option value="250" selected>$250</option>
+            <option value="300">$300</option>
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+        <div id="custom-goal-container" hidden>
+          <label for="custom-goal">Custom target (CAD)</label>
+          <input
+            id="custom-goal"
+            type="number"
+            min="1"
+            max="99999"
+            step="1"
+            inputmode="numeric"
+            value="250"
+          />
+        </div>
+        <progress id="progress" value="0" max="250"></progress>
+        <p id="remaining" class="remaining" aria-live="polite">$250.00 to go</p>
+        <p class="footnote">
+          This is a cart estimate, not the promotion-eligible subtotal. Check
+          each Superstore offer's terms, exclusions, and tax rules.
+        </p>
+      </section>
+      <section class="panel" aria-labelledby="add-title">
+        <h2 id="add-title">Add a grocery item</h2>
+        <form id="item-form">
+          <label for="name">Item name</label
+          ><input
+            id="name"
+            name="name"
+            placeholder="e.g. Milk"
+            maxlength="80"
+            autocomplete="off"
+            required
+          />
+          <div class="fields">
+            <div>
+              <label for="price">Unit price (CAD)</label
+              ><input
+                id="price"
+                name="price"
+                type="number"
+                min="0"
+                max="99999.99"
+                step="0.01"
+                inputmode="decimal"
+                placeholder="4.99"
+                required
+              />
+            </div>
+            <div>
+              <label for="quantity">Quantity</label
+              ><input
+                id="quantity"
+                name="quantity"
+                type="number"
+                min="1"
+                max="999"
+                step="1"
+                value="1"
+                inputmode="numeric"
+                required
+              />
+            </div>
+          </div>
+          <button id="add-button" type="submit">+ Add item</button>
+          <p id="form-error" class="error" role="alert" hidden></p>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="cart-title">
+        <div class="section-heading">
+          <h2 id="cart-title">
+            Your cart <span id="count" class="count">0 items</span>
+          </h2>
+          <button type="button" id="clear" class="text-button">
+            Clear cart
+          </button>
+        </div>
+        <ul id="items" class="items" aria-live="polite"></ul>
+        <p id="empty" class="empty">
+          Your cart is empty. Add your first item above.
+        </p>
+      </section>
+      <footer>
+        <p>Saved automatically in this browser on this device.</p>
+        <p>
+          <button type="button" id="export" class="text-button">
+            Export cart as CSV
+          </button>
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
